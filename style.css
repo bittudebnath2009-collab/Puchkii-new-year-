@@ -1,0 +1,466 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #170b18;
+    color: white;
+    overflow-x: hidden;
+}
+
+.section {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.section.active {
+    display: flex;
+}
+
+/* WELCOME */
+
+#welcome {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at top, #a13c78, transparent 55%),
+        linear-gradient(145deg, #210d25, #501b46, #160b20);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    width: 100%;
+    max-width: 500px;
+    animation: fadeIn 1.5s ease;
+}
+
+.small-text {
+    color: #ffc4e5;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+#welcome h1 {
+    font-size: clamp(32px, 9vw, 48px);
+    line-height: 1.3;
+    font-weight: 800;
+    text-shadow: 0 0 20px #ff55b8;
+}
+
+#welcome h1 span {
+    display: block;
+    font-size: 65px;
+    color: #ff8bcf;
+}
+
+#welcome h2 {
+    color: #ffd4ed;
+    margin-top: 20px;
+    font-size: 23px;
+}
+
+#welcome p {
+    color: #f6c9e8;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+#startBtn {
+    margin-top: 30px;
+    padding: 15px 32px;
+    border-radius: 50px;
+    color: #54133c;
+    background: linear-gradient(135deg, #ffd1eb, #ff75bd);
+    box-shadow: 0 0 25px #ff62b5;
+    font-size: 15px;
+}
+
+#startBtn:active {
+    transform: scale(.94);
+}
+
+.touch-hint {
+    animation: pulse 2s infinite;
+}
+
+#fireworks,
+#finalFireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* GAME SECTION */
+
+#game {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 55px 20px;
+    gap: 25px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at top, #74345e, transparent 50%),
+        linear-gradient(160deg, #210f29, #511b49, #160b20);
+}
+
+#game h1 {
+    color: #ffb4dc;
+    font-size: 30px;
+}
+
+#game p {
+    color: #f7cbe4;
+    font-size: 14px;
+}
+
+#gameContainer {
+    width: 100%;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* GAME BOX */
+
+.game-box,
+.gift-list {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 18px;
+    border: 1px solid #ffb4dc66;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #ffffff18, #ffffff08);
+    box-shadow: 0 10px 35px #00000030;
+    backdrop-filter: blur(12px);
+    margin-top: 15px;
+}
+
+.game-box h2,
+.gift-list h2 {
+    color: #ffd0e9;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.game-box p,
+.gift-list p {
+    line-height: 1.7;
+}
+
+/* EMOJI CARDS */
+
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.emoji-card {
+    min-height: 85px;
+    border-radius: 19px;
+    border: 1px solid #ffc0e355;
+    background: linear-gradient(145deg, #ffb5dc33, #ffffff12);
+    color: white;
+    font-size: 34px;
+    box-shadow: 0 5px 18px #00000025;
+    position: relative;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform .35s ease,
+                box-shadow .35s ease,
+                background .35s ease;
+}
+
+.emoji-card:not(:disabled):hover {
+    transform: translateY(-7px) scale(1.06);
+    box-shadow: 0 0 22px #ff80c8aa;
+    background: linear-gradient(145deg, #ff8bcf55, #ffffff22);
+}
+
+.emoji-card:active {
+    transform: scale(.88);
+}
+
+.emoji-card:disabled {
+    opacity: .65;
+    cursor: default;
+}
+
+.emoji-card.wrong-card {
+    animation: cardFlip .45s ease;
+}
+
+.emoji-card.heart-found {
+    animation: heartPop .65s ease;
+    box-shadow: 0 0 28px #ff70c5;
+}
+
+/* GIFTS */
+
+.gift-list {
+    margin-top: 22px;
+}
+
+.gift-card {
+    width: 100%;
+    min-height: 75px;
+    margin-top: 13px;
+    padding: 15px;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #ffb5dc, #ff78bd);
+    color: #55163d;
+    font-size: 17px;
+    box-shadow: 0 5px 20px #ff63b455;
+    position: relative;
+    overflow: hidden;
+    white-space: normal;
+    transition: transform .35s ease,
+                box-shadow .35s ease;
+}
+
+.gift-card:not(:disabled):hover {
+    transform: translateY(-5px) scale(1.025);
+    box-shadow: 0 0 25px #ff65bb99;
+}
+
+.gift-card:active {
+    transform: scale(.96);
+}
+
+.gift-card:disabled {
+    background: #ffffff18;
+    color: #d7b3ca;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.gift-card.gift-opened {
+    display: block;
+    min-height: 125px;
+    padding: 22px 15px;
+    background: linear-gradient(135deg, #ffe0f0, #ff9bce);
+    box-shadow: 0 0 25px #ff75bd88;
+    animation: giftReveal .65s ease;
+}
+
+.gift-emoji,
+.gift-message,
+.gift-heart {
+    display: block;
+}
+
+.gift-emoji {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.gift-message {
+    color: #68103f;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.8;
+    text-shadow: 0 1px 1px #ffffffaa;
+}
+
+.gift-heart {
+    font-size: 23px;
+    margin-top: 12px;
+}
+
+#giftInstruction {
+    margin-top: 18px;
+    color: #ffe0f1;
+    font-weight: 600;
+    text-shadow: 0 0 10px #ff65bd;
+}
+
+/* ACTION BUTTON */
+
+.action-button {
+    padding: 13px 25px;
+    margin-top: 20px;
+    border-radius: 30px;
+    color: #58163f;
+    background: linear-gradient(135deg, #ffd4eb, #ff78bd);
+    box-shadow: 0 0 20px #ff72bd55;
+    font-size: 14px;
+}
+
+#playAgainBtn {
+    animation: pulse 1.5s infinite;
+}
+
+/* FINAL FEELINGS */
+
+#feelings {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at top, #77265d, transparent 55%),
+        linear-gradient(150deg, #190c24, #3a1238, #120817);
+}
+
+.feelings-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.feelings-content h1 {
+    font-size: 30px;
+    color: #ffc2e4;
+    margin-bottom: 30px;
+}
+
+#loveLetter {
+    width: 100%;
+    min-height: 120px;
+    padding: 25px;
+    border: 1px solid #ff9bce;
+    border-radius: 20px;
+    background: #ffffff12;
+    color: #ffe0f1;
+    line-height: 1.8;
+    box-shadow: 0 0 25px #ff55b522;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+#replySection {
+    width: 100%;
+    margin-top: 35px;
+    box-sizing: border-box;
+}
+
+#replySection h2 {
+    color: #ffb5df;
+    margin-bottom: 15px;
+}
+
+#replyText {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    resize: vertical;
+    border: 1px solid #ff9bce;
+    border-radius: 15px;
+    background: #ffffff12;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+#replyText::placeholder {
+    color: #d9a8c8;
+}
+
+#replyBtn {
+    margin-top: 18px;
+    padding: 13px 28px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffd1eb, #ff72b9);
+    color: #53143a;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+}
+
+@keyframes cardFlip {
+    0% { transform: rotateY(0); }
+    50% { transform: rotateY(90deg) scale(.9); }
+    100% { transform: rotateY(0); }
+}
+
+@keyframes heartPop {
+    0% { transform: scale(.7) rotate(-10deg); }
+    60% { transform: scale(1.2) rotate(10deg); }
+    100% { transform: scale(1); }
+}
+
+@keyframes giftReveal {
+    0% {
+        opacity: 0;
+        transform: scale(.75) rotateY(30deg);
+    }
+    70% {
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 400px) {
+    #welcome h1 {
+        font-size: 30px;
+    }
+
+    #welcome h1 span {
+        font-size: 55px;
+    }
+
+    .feelings-content h1 {
+        font-size: 25px;
+    }
+
+    .emoji-card {
+        min-height: 75px;
+    }
+}
